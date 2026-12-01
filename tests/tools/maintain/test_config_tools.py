@@ -3,9 +3,10 @@
 import json
 from collections.abc import Iterator
 from pathlib import Path
-from typing import Any, Literal
+from typing import Any, Literal, NoReturn
 from unittest.mock import Mock
 
+import keyring.errors
 import pytest
 from catfood.exceptions.operation import OperationFailed
 
@@ -92,6 +93,45 @@ class Test获取用户输入:
         assert _fake_input.call_count == 2
         _fake_read_token_from.assert_called_once_with(source="keyring")
         _fake_set_token.assert_called_once_with()  # 第二次输入 env，不需要设置
+
+    def test_获取用户输入_should_retry_after_failing_to_read_the_configured_keyring_token(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+    ) -> None:
+        """
+        `获取用户输入` 函数应在读取已设置的 keyring 令牌失败后重新询问。
+        """
+
+        monkeypatch.setattr(config, "转换配置值", lambda item, value: value)
+
+        answers: Iterator[str] = iter(["keyring", "env"])
+
+        def _fake_input_func(prompt: str) -> str:
+            assert "我该从哪里读取 GitHub Token" in prompt
+            return next(answers)
+
+        _fake_input = Mock(side_effect=_fake_input_func)
+
+        def _fake_read_token_from_func(source: str) -> NoReturn:
+            """
+            模拟 `tools.maintain.token` 模块中的 `read_token_from` 函数，
+            抛出 `keyring.errors.NoKeyringError` 异常。
+            """
+
+            raise keyring.errors.NoKeyringError()
+
+        _fake_read_token_from = Mock(side_effect=_fake_read_token_from_func)
+        _fake_set_token = Mock()
+        monkeypatch.setattr("builtins.input", _fake_input)
+        monkeypatch.setattr(
+            config.tools.maintain.token, "read_token_from", _fake_read_token_from
+        )
+        monkeypatch.setattr(config.tools.maintain.token, "set_token", _fake_set_token)
+
+        assert config.获取用户输入("github.token") == "env"
+        assert _fake_input.call_count == 2
+        _fake_read_token_from.assert_called_once_with(source="keyring")
+        _fake_set_token.assert_not_called()  # 在读取已设置的 Token 这步就已经失败了
 
 
 class Test初始化配置文件:
@@ -233,9 +273,9 @@ class Test初始化配置文件:
 
             del item
 
-            assert (
-                input_str != "n"
-            ), "用户表示不覆盖现有配置文件时，不应调用 `获取用户输入` 函数，询问用户配置项的设置值。"
+            assert input_str != "n", (
+                "用户表示不覆盖现有配置文件时，不应调用 `获取用户输入` 函数，询问用户配置项的设置值。"
+            )
             return "fake_config_value"
 
         monkeypatch.setattr(config, "获取用户输入", _fake_获取用户输入)

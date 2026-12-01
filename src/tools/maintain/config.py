@@ -5,6 +5,7 @@ from typing import Any
 
 import jsonschema
 import jsonschema.exceptions
+import keyring.errors
 from catfood.constant import NO, YES
 from catfood.exceptions.operation import OperationFailed
 from catfood.functions.files import open_file
@@ -79,12 +80,14 @@ def 获取用户输入(配置项: str) -> str | bool | int | None:
         配置值 = input(提示消息).strip()
         try:
             配置值 = 转换配置值(配置项, 配置值)
-            if (
-                (配置项 == "github.token") and (配置值 == "keyring") and
-                (tools.maintain.token.read_token_from(source="keyring") is None) and
-                tools.maintain.token.set_token()
-            ):
-                continue
+
+            if (配置项 == "github.token") and (配置值 == "keyring"):
+                try:
+                    if (not tools.maintain.token.read_token_from(source="keyring")) and tools.maintain.token.set_token():
+                        continue
+                except keyring.errors.KeyringError as e:
+                    print(f"{MSHead.Error} 从 keyring 读取已设置的 GitHub Token 失败：{Fore.RED}{e}{Fore.RESET}")
+                    continue
 
             return 配置值
         except OperationFailed as e:
