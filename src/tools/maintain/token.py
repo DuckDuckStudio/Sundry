@@ -109,6 +109,7 @@ def read_token_from(
 
     Raises:
         ValueError: 未知的 GitHub Token 读取源。
+        keyring.errors.KeyringError: `keyring.get_password()` 抛出的异常。
     """
 
     match source:
