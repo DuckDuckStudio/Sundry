@@ -205,7 +205,6 @@ jobs:
 
       - name: 测试 - ignore
         shell: bash
-        if: ${{ runner.os == 'Windows' }}
         run: |-
           echo "[DEBUG] 运行 uv run ./Release/src/sundry.py ignore list"
           uv run ./Release/src/sundry.py ignore list

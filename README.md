@@ -385,13 +385,13 @@ Sundry 会尝试分析下载成功的日志，跳过下载失败的日志。
 |-----|-----|-----|
 | help | ✓ |  |
 | ver | ✓ |  |
-| remove | ✕ | 验证阶段需要 WinGet，不确定如何读取 Token |
-| autoremove | ✕ | 验证阶段需要 WinGet，移除版本依赖 remove 命令 |
-| modify | ✕ | 验证清单需要 WinGet，不确定如何读取 Token |
+| remove | ✕ | 验证阶段需要 WinGet |
+| autoremove | ✕ | 验证阶段需要 WinGet |
+| modify | ✕ | 验证清单需要 WinGet |
 | logs-analyse | 部分支持 | 不支持自动打开日志文件夹 |
 | verify | ✕ | 您只能在 Windows 上验证包 |
 | reg | ✕ | 只有 Windows 有注册表 |
-| ignore | 部分支持 | 仅支持 `list` 操作；不确定如何读取 Token |
+| ignore | ✓ | 计划弃用 |
 | cat | ✓ |  |
 | sync | ✓ |  |
 | prune | ✓ |  |
