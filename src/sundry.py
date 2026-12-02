@@ -21,7 +21,7 @@ def main() -> int:
 
     if (sys.platform != "win32") and (
         tool in (
-            # 不可用原因请见 https://github.com/DuckDuckStudio/Sundry/blob/main/README.md#其他系统上的支持
+            # 不可用原因请见 https://duckduckstudio.github.io/Sundry/command/support_on_other_systems.html
             "移除", "remove", "自动移除", "autoremove",
             "单改", "单修改", "modify", "hash-update",
             "verify", "test", "验证", "测试", "reg",
