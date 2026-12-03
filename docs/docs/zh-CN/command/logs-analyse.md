@@ -8,7 +8,7 @@
 > Sundry 自版本 1.9.0 起不再支持分析 ADO 验证的日志，如果你需要分析 ADO 验证的日志，请使用 Sundry 的旧版本。
 
 - 别名：`日志分析`, `logs-analyse`, `log-analyse`, `logs_analyse`, `logs`, `log`
-- 作用：**分析 [验证日志](https://duckduckstudio.github.io/Articles/#/信息速查/终端/WinGet/参考信息?id=验证管道日志在哪看？)，自动查找具体哪里失败了。**
+- 作用：**分析 [验证日志](https://duckduckstudio.github.io/Articles/信息速查/终端/WinGet/参考信息.html#验证管道日志在哪看)，自动查找具体哪里失败了。**
 - 用法：`sundry logs-analyse <PR 编号/PR 链接/检查链接> [-h] [--detailed] [--keep-logs | --no-keep-logs]`
   - 使用 `sundry logs-analyse -h` 查看此命令的帮助信息
 - 示例:
