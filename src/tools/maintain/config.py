@@ -160,7 +160,7 @@ def 展示配置文件() -> int:
 
     if os.path.exists(配置信息.所在位置):
         try:
-            print(f"{MSHead.Hint} 前往 https://github.com/DuckDuckStudio/Sundry/tree/main/docs/config 了解配置项的含义")
+            print(f"{MSHead.Hint} 前往 https://duckduckstudio.github.io/Sundry/config/ 了解配置项的含义")
             with open(配置信息.所在位置, "r", encoding="utf-8") as f:
                 配置数据 = json.load(f)
             print(highlight(json.dumps(配置数据, indent=4, ensure_ascii=False), JsonLexer(), TerminalFormatter())) # pyright: ignore[reportUnknownArgumentType]
