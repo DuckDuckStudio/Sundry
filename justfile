@@ -1,11 +1,11 @@
-set windows-shell := ["pwsh.exe", "-c"]
+set windows-shell := ["pwsh", "-c"]
 
 build:
     uv sync --group "build"
-    uv run pyinstaller --onefile --distpath="Release" --name="sundry.exe" "src/sundry.py" --collect-data "ajaw" -i "icon/Sundry.ico"
+    uv run pyinstaller --onefile --distpath="Release" --name="sundry" "src/sundry.py" --collect-data "ajaw" -i "icon/Sundry.ico"
     cp -v "src/fun.txt" "Release"
     cp -v "LICENSE" "Release"
-    ./Release/sundry.exe --version
+    ./Release/sundry --version
 
 lint:
     uv sync --all-groups
