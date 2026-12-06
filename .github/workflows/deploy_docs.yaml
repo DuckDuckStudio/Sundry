@@ -1,10 +1,8 @@
 name: 部署 Sundry 文档到 GitHub Pages
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/**"
+  release:
+    types: [published]
   workflow_dispatch:
 
 # 设置 GITHUB_TOKEN 的权限，以允许部署到 GitHub Page
