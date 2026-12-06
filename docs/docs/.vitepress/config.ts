@@ -19,6 +19,7 @@ export default defineConfig({
   lastUpdated: true,
   cleanUrls: false,
   base: "/Sundry/",
+  head: [["link", { rel: "icon", href: "/Sundry/favicon.ico" }]],
 
   sitemap: {
     hostname: "https://duckduckstudio.github.io/Sundry/",
