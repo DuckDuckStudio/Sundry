@@ -139,10 +139,8 @@ def get_check_suite_id(commit_hash: str | None) -> int | None:
     # NOTE: 当前 winget-pkgs 中一个提交的检查套件数还没超过 100，如果后续超过了需要处理分页。
     responsed_data = request_github_api(
         f"https://api.github.com/repos/microsoft/winget-pkgs/commits/{commit_hash}/check-suites",
-        params={
-            "per_page": 100
-        },
-        token=read_token()
+        params={"per_page": 100},
+        token=read_token(),
     )
     if not responsed_data:
         return None
@@ -172,7 +170,7 @@ def get_check_suite_id(commit_hash: str | None) -> int | None:
 
 def get_validation_completed_check_text(check_suite_id: int | None) -> str | None:
     """
-    获取 WinGetValidator-Prod 检查套件中的 "10. Validation Completed" 检查的 ID
+    获取 WinGetValidator-Prod 检查套件中的 "10. Validation Completed" 检查的 text。
 
     Args:
         check_suite_id: WinGetValidator-Prod 检查套件的 ID
@@ -320,20 +318,20 @@ def get_validation_log_zip_from_args(args: list[str]) -> Path | None:
         print(f"{MSHead.Error} 未能从给定的参数中获取 PR 编号")
         return None
 
-    result = download_validation_log_zip(
-        match_validation_log_download_url(
-            get_validation_completed_check_text(
-                get_check_suite_id(
-                    get_pr_head_commit_hash(
-                        int(pr_number)
-                    )
-                )
-            )
-        )
-    )
-
-    if result is None:
-        print(f"{MSHead.Error} 未能获取到验证日志")
+    result: Any = int(pr_number)
+    # fmt: off
+    for func, name in (
+        (get_pr_head_commit_hash, "获取 PR HEAD 提交"),
+        (get_check_suite_id, "获取检查套件 ID "),
+        (get_validation_completed_check_text, '获取检查 "10. Validation Completed" 的内容'),
+        (match_validation_log_download_url, "匹配验证日志下载链接"),
+        (download_validation_log_zip, "下载验证日志 zip "),
+    ):
+    # fmt: on
+        result = func(result)
+        if result is None:
+            print(f"{MSHead.Error} 未能获取到验证日志，{name}失败。")
+            break
 
     return result
 
