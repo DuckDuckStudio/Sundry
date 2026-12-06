@@ -157,3 +157,6 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# 部署工作流复制
+docs/public/favicon.ico

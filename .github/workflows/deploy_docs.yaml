@@ -36,6 +36,10 @@ jobs:
           require-lockfile: true
           working-directory: docs
 
+      - name: 复制图标
+        shell: bash
+        run: cp -v icon/Sundry.ico docs/docs/public/favicon.ico
+
       # - name: Cache VitePress
       #   uses: actions/cache@v6.1.0
       #   with:
