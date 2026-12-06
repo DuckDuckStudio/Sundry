@@ -44,12 +44,6 @@ jobs:
       - name: 更新版本号
         run: uv run "自动化脚本/修改版本号.py" "123.456.789"
 
-      - name: 假装静默
-        shell: bash
-        run: |-
-          echo "[DEBUG] 先通过修改源代码来假装获取到了用户输入，从而假装静默..."
-          uv run "./自动化脚本/假装静默.py"
-
       - name: 整理源码
         shell: bash
         run: |-
@@ -186,15 +180,14 @@ jobs:
         shell: bash
         if: ${{ runner.os == 'Windows' }}
         run: |-
-          echo "[DEBUG] 运行 uv run ./Release/src/sundry.py verify yugecin.osukps v6"
-          # 我确信 GitHub Action Runner 没有预装 yugecin.osukps
-          uv run ./Release/src/sundry.py verify yugecin.osukps v6
+          echo "[DEBUG] 运行 uv run ./Release/src/sundry.py verify yugecin.osukps v6 --verify-uninstall"
+          uv run ./Release/src/sundry.py verify yugecin.osukps v6 --verify-uninstall
           echo =================================================================
           echo "[DEBUG] 另存清单文件..."
           mkdir -p /tmp/SundryTestWorkflow/Manifests
           cp -rv ${GITHUB_WORKSPACE//\\//}/winget-pkgs/manifests/y/yugecin/osukps/v6 /tmp/SundryTestWorkflow/Manifests
-          echo "[DEBUG] 运行 uv run ./Release/src/sundry.py verify /tmp/SundryTestWorkflow/Manifests/v6"
-          uv run ./Release/src/sundry.py verify "/tmp/SundryTestWorkflow/Manifests/v6"
+          echo "[DEBUG] 运行 uv run ./Release/src/sundry.py verify /tmp/SundryTestWorkflow/Manifests/v6 --no-verify-uninstall"
+          uv run ./Release/src/sundry.py verify "/tmp/SundryTestWorkflow/Manifests/v6" --no-verify-uninstall
 
       - name: 测试 - reg
         shell: bash

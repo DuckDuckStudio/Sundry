@@ -1,9 +1,11 @@
+import argparse
 import ctypes
 import json
 import subprocess
 from collections.abc import Callable
 from pathlib import Path
 
+from catfood.constant import YES
 from catfood.functions.print import MSHead
 from colorama import Fore
 
@@ -19,16 +21,41 @@ def main(args: list[str]) -> int:
 
     Args:
         args:
-            传入的参数列表
+            传入的参数列表。
             - `sundry verify <清单文件夹路径>`
             - `sundry verify <GitHub PR 链接或编号>`
             - `sundry verify <包标识符> <包版本>`
+
+            可选参数：
+            - `--(no)-verify-uninstall`: 是否测试卸载。
 
     Returns:
         int: 退出代码。
     """
 
-    manifest_dir: Path | None = get_manifest_dir_from_args(args)
+    parser = argparse.ArgumentParser(
+        prog="sundry verify",
+        description="验证指定的清单",
+        allow_abbrev=False,
+    )
+    parser.add_argument(
+        "source",
+        nargs="+",
+        help="清单文件夹路径、GitHub PR 链接或编号，或包标识符和版本",
+    )
+    parser.add_argument(
+        "--verify-uninstall",
+        action=argparse.BooleanOptionalAction,
+        default=None,
+        help="是否在测试安装后继续测试卸载；未指定时在测试安装结束后询问",
+    )
+
+    try:
+        parsed_args = parser.parse_args(args)
+    except SystemExit:
+        return 1
+
+    manifest_dir: Path | None = get_manifest_dir_from_args(parsed_args.source)
     if not manifest_dir:
         return 1
 
@@ -54,7 +81,7 @@ def main(args: list[str]) -> int:
     if registry_entries_diff:
         for i, registry_entry in enumerate(registry_entries_diff):
             print(
-                f"{f'({i+1}/{len(registry_entries_diff)})' if len(registry_entries_diff) > 1 else MSHead.Message} 注册表条目变更："
+                f"{f'({i + 1}/{len(registry_entries_diff)})' if len(registry_entries_diff) > 1 else MSHead.Message} 注册表条目变更："
             )
             registry_entry.print_yaml()
 
@@ -62,11 +89,22 @@ def main(args: list[str]) -> int:
         print(f"{MSHead.Warning} 没有找到注册表条目变更")
 
     try:
-        input("按 ENTER 继续测试卸载，按 CTRL + C 结束...")
-        result = operate_local_manifest(manifest_dir, _test_uninstall)
-        if result:
-            return result
-        del result
+        verify_uninstall: bool | None = parsed_args.verify_uninstall
+        if verify_uninstall is None:
+            verify_uninstall = (
+                input(
+                    f"{MSHead.Question} 是否继续测试卸载？[y/{Fore.GREEN}N{Fore.RESET}]："
+                )
+                .strip()
+                .lower()
+                in YES
+            )
+        if verify_uninstall:
+            result = operate_local_manifest(manifest_dir, _test_uninstall)
+            if result:
+                return result
+            del result
+        del verify_uninstall
     except KeyboardInterrupt:
         pass
 
@@ -76,7 +114,7 @@ def main(args: list[str]) -> int:
 
 def _test_install(manifest_dir: Path) -> int:
     """
-    尝试使用 `winget install --manifest` 命令安装清单。
+    使用 `winget install --manifest` 命令尝试安装清单。
 
     Args:
         manifest_dir: 清单文件目录所在位置路径。
@@ -108,7 +146,7 @@ def _test_install(manifest_dir: Path) -> int:
 
 def _test_uninstall(manifest_dir: Path) -> int:
     """
-    尝试使用 `winget uninstall --manifest` 命令卸载清单。
+    使用 `winget uninstall --manifest` 命令尝试卸载清单。
 
     Args:
         manifest_dir: 清单文件目录所在位置路径。
