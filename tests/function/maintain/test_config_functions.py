@@ -222,11 +222,11 @@ class Test验证配置:
                 requests.RequestException: 抛出的异常。
             """
 
-            raise requests.RequestException
+            raise requests.RequestException("this is a exc message.")
 
         monkeypatch.setattr(requests, "head", _fake_head)
 
-        assert 验证配置("repos.winget-pkgs", "owner/repo") is None
+        assert 验证配置("repos.winget-pkgs", "owner/repo") == "无法验证仓库，GitHub API 请求失败：this is a exc message."
 
 
 class Test转换配置值:
