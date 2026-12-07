@@ -458,7 +458,7 @@ class Test修改配置项:
         config_path.write_text(
             json.dumps(
                 {
-                    "$schema": "https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/1.4.json",
+                    "$schema": "https://duckduckstudio.github.io/Sundry/schema/config/1.4.json",
                     "version": "1.4",
                     "debug": False,
                 }
@@ -634,7 +634,7 @@ class Test更新配置文件:
         config_path.write_text(
             json.dumps(
                 {
-                    "$schema": f"https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/{config.配置信息.最新版本}.json",
+                    "$schema": f"https://duckduckstudio.github.io/Sundry/schema/config/{config.配置信息.最新版本}.json",
                     "version": config.配置信息.最新版本,
                 }
             ),

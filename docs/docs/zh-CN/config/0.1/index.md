@@ -2,7 +2,7 @@
 
 | jsonc | json schema |
 |-----|-----|
-| [config.jsonc](https://github.com/DuckDuckStudio/Sundry/blob/main/examples/config/0.1/config.jsonc) | [old.json](https://github.com/DuckDuckStudio/yazicbs.github.io/blob/main/Tools/Sundry/config/schema/old.json) |
+| [config.jsonc](https://github.com/DuckDuckStudio/Sundry/blob/main/examples/config/0.1/config.jsonc) | [old.json](https://github.com/DuckDuckStudio/Sundry/blob/main/docs/docs/public/schema/config/old.json) |
 
 ## 描述
 这是 Sundry 的配置文件 (`config.json`) 的 0.1 (old) 版本。**有关配置文件的详细说明，请参见 jsonc 中的注释。**

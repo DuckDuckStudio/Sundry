@@ -1,7 +1,7 @@
 // Sundry config.json 版本 1.1 示例
 
 {
-    "$schema": "https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/1.1.json",
+    "$schema": "https://duckduckstudio.github.io/Sundry/schema/config/1.1.json",
 
     // 配置文件的版本。
     // old: sundry-old 的配置文件

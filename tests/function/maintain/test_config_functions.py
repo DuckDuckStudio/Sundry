@@ -496,7 +496,7 @@ class Test获取配置schema:
         """
         获取配置schema函数在通过 GitHub API 获取失败后回退到通过 github.io 获取。
 
-        https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/{版本}.json
+        https://duckduckstudio.github.io/Sundry/schema/config/{版本}.json
         """
 
         monkeypatch.setattr(tools.maintain.token, "read_token", lambda silent: None)
