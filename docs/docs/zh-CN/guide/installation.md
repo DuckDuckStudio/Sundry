@@ -1,5 +1,11 @@
 # 安装
 
+> [!TIP]
+> 使用 Agent 安装，请添加该 SKILL：
+> ```shell
+> npx skills add "DuckDuckStudio/Sundry" --skill "install-sundry"
+> ```
+
 ## Windows
 可以前往 [GitHub Release](https://github.com/DuckDuckStudio/Sundry/releases) 页面下载安装程序或 zip/7z 归档。
 
