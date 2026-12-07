@@ -84,7 +84,7 @@ class 配置信息:
 
         return _freeze_mapping(config_dict)
 
-    默认配置 = _freeze_config_dict({
+    默认配置: MappingProxyType[str, Any] = _freeze_config_dict({
         "$schema": "https://duckduckstudio.github.io/Sundry/schema/config/1.4.json",
         "version": "1.4",
         "debug": False,
@@ -180,6 +180,8 @@ def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int |
     """
     验证指定的配置项和配置值的配对是否有效。
 
+    无效原因作为返回值返回，不输出内容。
+
     Args:
         配置项: 指定的配置项。
         配置值: 指定的配置值。
@@ -215,8 +217,8 @@ def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int |
                     return f"仓库 {Fore.BLUE}{配置值}{Fore.RESET} 不存在或没有权限访问"
                 else:
                     return f"无法验证仓库，GitHub API 响应 {Fore.BLUE}{response.status_code}{Fore.RESET}"
-            except Exception:
-                return None  # NOTE 避免网络问题导致的假性配置错误
+            except requests.exceptions.RequestException as e:
+                return f"无法验证仓库，GitHub API 请求失败：{e}"
         else:
             return "仓库格式不正确，应为 owner/repo 的格式"
 
