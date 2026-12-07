@@ -85,7 +85,7 @@ class 配置信息:
         return _freeze_mapping(config_dict)
 
     默认配置 = _freeze_config_dict({
-        "$schema": "https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/1.4.json",
+        "$schema": "https://duckduckstudio.github.io/Sundry/schema/config/1.4.json",
         "version": "1.4",
         "debug": False,
         "paths": {
@@ -368,17 +368,17 @@ def 获取配置schema(版本: str) -> dict[str, Any] | None:
         from tools.maintain.token import read_token
 
         print(f"{MSHead.Information} 尝试从 GitHub API 获取配置文件 schema ...")
-        schema文件 = get_github_file_content("DuckDuckStudio/yazicbs.github.io", f"Tools/Sundry/config/schema/{版本}.json", read_token(silent=True))
+        schema文件 = get_github_file_content("DuckDuckStudio/Sundry", f"docs/docs/public/schema/config/{版本}.json", read_token(silent=True))
         if not schema文件:
             raise TryOtherMethods("未获取到内容")
         print(f"{MSHead.Information} 获取配置文件 schema 成功")
         return json.loads(schema文件)
     except Exception as e:
         try:
-            print(f"{MSHead.Warning} 获取配置文件 schema 失败 ({e})，通过 https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/{版本}.json 重试...")
+            print(f"{MSHead.Warning} 获取配置文件 schema 失败 ({e})，通过 https://duckduckstudio.github.io/Sundry/schema/config/{版本}.json 重试...")
             from function.constant.general import REQUEST_TIMEOUT
 
-            响应 = requests.get(f"https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/{版本}.json", timeout=REQUEST_TIMEOUT)
+            响应 = requests.get(f"https://duckduckstudio.github.io/Sundry/schema/config/{版本}.json", timeout=REQUEST_TIMEOUT)
             响应.raise_for_status()
             print(f"{MSHead.Information} 获取配置文件 schema 成功")
             return 响应.json()

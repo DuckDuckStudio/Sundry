@@ -87,7 +87,7 @@ jobs:
           mkdir -p "$HOME/.config/DuckStudio/Sundry"
           # 为了测试 sundry config update，这里的配置文件应该是旧的版本
           echo "{
-            \"$schema\": \"https://duckduckstudio.github.io/yazicbs.github.io/Tools/Sundry/config/schema/1.1.json\",
+            \"$schema\": \"https://duckduckstudio.github.io/Sundry/schema/config/1.1.json\",
             \"version\": \"1.1\",
             \"paths\": {
               \"winget-pkgs\": \"${GITHUB_WORKSPACE//\\//}/winget-pkgs/\",

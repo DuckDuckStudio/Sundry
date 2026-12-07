@@ -1,0 +1,150 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://duckduckstudio.github.io/Sundry/schema/config/1.3.json",
+    "title": "Sundry 配置文件版本 1.3 Schema",
+    "description": "Sundry 配置文件 config.json 版本 1.3 Schema",
+    "type": "object",
+    "properties": {
+        "version": {
+            "type": "string",
+            "enum": [
+                "1.3"
+            ],
+            "description": "配置文件的版本"
+        },
+        "debug": {
+            "type": "boolean",
+            "description": "调试模式开关"
+        },
+        "paths": {
+            "type": "object",
+            "properties": {
+                "winget-pkgs": {
+                    "type": "string",
+                    "description": "您的 winget-pkgs 本地仓库路径"
+                },
+                "winget-tools": {
+                    "type": "string",
+                    "description": "您的 winget-tools 本地仓库路径"
+                }
+            }
+        },
+        "repos": {
+            "type": "object",
+            "properties": {
+                "winget-pkgs": {
+                    "type": "string",
+                    "description": "您的 winget-pkgs 仓库，格式为 owner/repo"
+                },
+                "winget-tools": {
+                    "type": "string",
+                    "description": "您的 winget-tools 仓库，格式为 owner/repo"
+                }
+            }
+        },
+        "git": {
+            "type": "object",
+            "properties": {
+                "signature": {
+                    "type": "boolean",
+                    "description": "是否对提交签名"
+                }
+            }
+        },
+        "github": {
+            "type": "object",
+            "properties": {
+                "pr": {
+                    "type": "object",
+                    "properties": {
+                        "maintainer_can_modify": {
+                            "type": "boolean",
+                            "description": "是否允许维护者修改您的 PR 内容"
+                        },
+                        "mention_self_when_reviewer": {
+                            "type": "boolean",
+                            "description": "自己作为包修改的审查者时，是否在 PR 中请求自己审查"
+                        }
+                    }
+                },
+                "token": {
+                    "type": "string",
+                    "enum": [
+                        "glm",
+                        "env",
+                        "komac"
+                    ],
+                    "description": "设置 Token 读取源"
+                }
+            }
+        },
+        "tools": {
+            "type": "object",
+            "properties": {
+                "autoremove": {
+                    "type": "object",
+                    "properties": {
+                        "open_in_browser": {
+                            "type": "boolean",
+                            "description": "是否在浏览器中打开安装程序链接以供检查"
+                        }
+                    }
+                },
+                "verify": {
+                    "type": "object",
+                    "properties": {
+                        "show_warning_on_non-clean_windows": {
+                            "type": "boolean",
+                            "description": "在非干净的 Windows 上验证时显示警告"
+                        }
+                    }
+                },
+                "prune": {
+                    "type": "object",
+                    "properties": {
+                        "remote": {
+                            "type": "object",
+                            "properties": {
+                                "prune_merged_branches": {
+                                    "type": "boolean",
+                                    "description": "prune 时清理远程中已合并的 PR 的分支"
+                                },
+                                "prune_closed_branches": {
+                                    "type": "boolean",
+                                    "description": "prune 时清理远程中已关闭的 PR 的分支"
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        },
+        "cache": {
+            "type": "object",
+            "properties": {
+                "validate": {
+                    "type": "object",
+                    "properties": {
+                        "schema": {
+                            "type": "boolean",
+                            "description": "是否缓存验证清单时使用的 yaml schema"
+                        }
+                    }
+                }
+            }
+        },
+        "i18n": {
+            "type": "object",
+            "properties": {
+                "lang": {
+                    "type": "string",
+                    "enum": [
+                        "zh-cn",
+                        "en-us"
+                    ],
+                    "description": "Sundry 运行时使用的语言"
+                }
+            }
+        }
+    }
+}
