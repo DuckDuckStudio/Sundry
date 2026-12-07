@@ -249,6 +249,8 @@ def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int |
                 ((配置值[0] == '1') and (int(配置值[2]) < 1))
             ):
                 return "弃用的配置文件版本"
+
+            return None
         else:
             return f"应是字符串，但实际是 {Fore.BLUE}{type(配置值)}{Fore.RESET}"
 
