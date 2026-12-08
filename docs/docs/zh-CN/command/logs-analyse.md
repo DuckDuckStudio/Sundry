@@ -3,6 +3,12 @@
 ![Sundry logs-analyse 命令展示图。该命令用于分析验证日志，自动查找哪里失败了。](/command/logs-analyse.png)
 
 > [!TIP]
+> 使用 Agent，请[安装 Sundry](/guide/installation) 后添加该 SKILL：
+> ```shell
+> npx skills add "DuckDuckStudio/Sundry" --skill "sundry-logs-analyse"
+> ```
+
+> [!NOTE]
 > [自 2026 年 8 月 10 日起，验证改为通过 GitHub App 进行](https://github.com/microsoft/winget-pkgs/issues/263724)，原先通过 ADO 进行的方式已弃用。
 >
 > Sundry 自版本 1.9.0 起不再支持分析 ADO 验证的日志，如果你需要分析 ADO 验证的日志，请使用 Sundry 的旧版本。
