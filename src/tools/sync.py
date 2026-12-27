@@ -1,5 +1,5 @@
-import os
 import subprocess
+from pathlib import Path
 
 from catfood.constant import YES
 from catfood.functions.print import MSHead
@@ -12,29 +12,35 @@ from function.maintain.config import 读取配置
 
 def main() -> int:
     try:
-        winget_pkgs目录 = 读取配置("paths.winget-pkgs")
-        if not isinstance(winget_pkgs目录, str):
+        winget_pkgs_dir_config = 读取配置("paths.winget-pkgs")
+        if not isinstance(winget_pkgs_dir_config, str):
             return 1
-
-        os.chdir(winget_pkgs目录)
+        winget_pkgs_dir = Path(winget_pkgs_dir_config)
+        del winget_pkgs_dir_config
 
         # 签出 master
         try:
-            subprocess.run(["git", "checkout", "master"], check=True)
+            subprocess.run(
+                ["git", "checkout", "master"], check=True, cwd=winget_pkgs_dir
+            )
             print(f"{MSHead.Information} 已签出到 master 分支")
         except subprocess.CalledProcessError as e:
             print(f"{MSHead.Error} 签出到 master 分支失败:\n{Fore.RED}{e}{Fore.RESET}")
             return 1
 
         # 获取上游
-        if e := runCommand(["git", "fetch", "upstream"], retry=RETRY_INTERVAL):
+        if e := runCommand(
+            ["git", "fetch", "upstream"], retry=RETRY_INTERVAL, cwd=winget_pkgs_dir
+        ):
             print(f"{MSHead.Error} 获取上游修改失败: Git 返回退出代码 {e}")
             return e
         else:
             print(f"{MSHead.Information} 已获取上游修改")
 
         # 获取远程
-        if e := runCommand(["git", "fetch", "origin"], retry=RETRY_INTERVAL):
+        if e := runCommand(
+            ["git", "fetch", "origin"], retry=RETRY_INTERVAL, cwd=winget_pkgs_dir
+        ):
             print(f"{MSHead.Error} 获取远程修改失败: Git 返回退出代码 {e}")
             return e
         else:
@@ -42,7 +48,7 @@ def main() -> int:
 
         try:
             subprocess.run(
-                ["git", "rebase", "upstream/master"], check=True
+                ["git", "rebase", "upstream/master"], check=True, cwd=winget_pkgs_dir
             )  # 变基合并上游修改
             print(f"{MSHead.Information} 已变基上游修改")
         except subprocess.CalledProcessError as e:
@@ -55,15 +61,21 @@ def main() -> int:
             ):
                 try:
                     subprocess.run(
-                        ["git", "checkout", "upstream/master"], check=True
+                        ["git", "checkout", "upstream/master"],
+                        check=True,
+                        cwd=winget_pkgs_dir,
                     )  # 签出到上游 master 分支
                     print(f"{Fore.BLUE}  已签出到上游 master 分支")
                     subprocess.run(
-                        ["git", "branch", "-D", "master"], check=True
+                        ["git", "branch", "-D", "master"],
+                        check=True,
+                        cwd=winget_pkgs_dir,
                     )  # 移除旧的 master 分支
                     print(f"{Fore.BLUE}  已移除旧 master 分支")
                     subprocess.run(
-                        ["git", "switch", "-c", "master"], check=True
+                        ["git", "switch", "-c", "master"],
+                        check=True,
+                        cwd=winget_pkgs_dir,
                     )  # 创建并签出到 master 分支
                     print(f"{Fore.BLUE}  已创建并签出到 master 分支")
                 except subprocess.CalledProcessError as e1:
@@ -75,7 +87,11 @@ def main() -> int:
                 raise KeyboardInterrupt from e
 
         # 推送到远程
-        if e := runCommand(["git", "push", "origin", "master"], retry=RETRY_INTERVAL):
+        if e := runCommand(
+            ["git", "push", "origin", "master"],
+            retry=RETRY_INTERVAL,
+            cwd=winget_pkgs_dir,
+        ):
             print(f"{MSHead.Error} 推送到远程失败: Git 返回退出代码 {e}")
             return e
         else:
