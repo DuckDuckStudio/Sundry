@@ -1,6 +1,18 @@
 {
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-  "extends": [
-    "config:recommended"
+  "extends": ["config:recommended"],
+  "packageRules": [
+    {
+      "matchManagers": ["pep621"],
+      "labels": ["dependencies", "python"]
+    },
+    {
+      "matchManagers": ["github-actions"],
+      "labels": ["dependencies", "github_actions"]
+    },
+    {
+      "matchManagers": ["npm"],
+      "labels": ["dependencies", "javascript"]
+    }
   ]
 }
