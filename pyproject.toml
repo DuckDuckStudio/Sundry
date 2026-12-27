@@ -10,7 +10,7 @@ dependencies = [
     "colorama>=0.4.6",
     "jsonschema==4.26.0",
     "keyring>=25.7.0",
-    "pygments>=2.21.0",
+    "pygments>=2.21.1",
     "PyYAML==6.0.3",
     "requests>=2.34.2",
     "translate>=3.8.1",
@@ -60,12 +60,12 @@ build = [
 ]
 lint = [
     "isort~=9.0",
-    "mypy~=2.4.1",
-    "pylint~=4.1",
+    "mypy~=2.5.0",
+    "pylint~=4.2",
     "pyright~=1.1.414",
     "ruff~=0.17",
-    "ty~=0.0.98",
-    "types-colorama==0.4.15.20260508",  # ty 需要这个，不然 Fore.* 会变成 int。
+    "ty~=1.5.0",
+    "types-colorama==0.4.15.20261216",  # ty 需要这个，不然 Fore.* 会变成 int。
 ]
 test = [
     "pytest~=9.2",
