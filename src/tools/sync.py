@@ -12,10 +12,11 @@ from function.maintain.config import 读取配置
 
 def main() -> int:
     try:
-        winget_pkgs_dir = 读取配置("paths.winget-pkgs")
-        if not isinstance(winget_pkgs_dir, str):
+        winget_pkgs_dir_config = 读取配置("paths.winget-pkgs")
+        if not isinstance(winget_pkgs_dir_config, str):
             return 1
-        winget_pkgs_dir = Path(winget_pkgs_dir)
+        winget_pkgs_dir = Path(winget_pkgs_dir_config)
+        del winget_pkgs_dir_config
 
         # 签出 master
         try:
