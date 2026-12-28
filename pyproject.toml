@@ -11,7 +11,7 @@ dependencies = [
     "jsonschema==4.26.0",
     "keyring>=25.7.0",
     "pygments>=2.21.1",
-    "PyYAML==6.0.3",
+    "PyYAML==6.0.5",
     "requests>=2.34.2",
     "translate>=3.8.1",
     "packaging==26.4",
