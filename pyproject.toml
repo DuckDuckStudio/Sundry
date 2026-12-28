@@ -6,7 +6,7 @@ authors = [{ name = "鸭鸭「カモ」" }]
 requires-python = ">=3.12"  # https://docs.python.org/zh-cn/3.12/whatsnew/3.12.html#pep-701-syntactic-formalization-of-f-strings
 dependencies = [
     "ajaw~=1.1.2",
-    "catfood==3.1.0",
+    "catfood==3.2.0",
     "colorama>=0.4.6",
     "jsonschema==4.26.0",
     "keyring>=25.7.0",
