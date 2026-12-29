@@ -98,7 +98,7 @@ class 配置信息:
         },
         "git": {
             "retry_interval": 50,
-            "signature": False
+            "signature": None
         },
         "github": {
             "pr": {
@@ -150,7 +150,6 @@ class 配置信息:
 
     布尔值项 = (
         "debug",
-        "git.signature",
         "github.pr.maintainer_can_modify", "github.pr.mention_self_when_reviewer",
         "tools.autoremove.open_in_browser",
         "tools.prune.remote.prune_merged_branches", "tools.prune.remote.prune_closed_branches",
@@ -230,6 +229,9 @@ def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int |
 
     elif (配置项 == "github.token") and (配置值 not in ("keyring", "glm", "komac", "env", UNSET)):
         return "未知的 Token 读取源"
+
+    elif (配置项 == "git.signature") and (not (isinstance(配置值, bool) or (配置值 is UNSET))):
+        return f"应是布尔值或 null，但实际是 {Fore.BLUE}{type(配置值)}{Fore.RESET}"
 
     elif (配置项 == "git.retry_interval") and (not isinstance(配置值, int)):
         return f"应是整数，但实际是 {Fore.BLUE}{type(配置值)}{Fore.RESET}"
@@ -440,14 +442,24 @@ def 转换配置值(配置项: 所有配置项 | str, 配置值: str) -> str | b
         elif 配置值.startswith("https://github.com/"):
             配置值 = 配置值.replace("https://github.com/", "").rstrip(".git")
         # 继续接下来的“验证配置”步骤
-    elif (配置项 == "github.token") and (配置值.lower() in ("null", "none")):
-        # 不使用 GitHub Token
+    elif (配置项 in ("github.token", "git.signature")) and (配置值.lower() in ("null", "none")):
+        # 这些配置项允许为 null
         return None
+    elif (配置项 == "git.signature") and 配置值:
+        if 配置值 in YES:
+            return True
+        elif 配置值 in NO:
+            return False
+        else:
+            raise OperationFailed(f"{Fore.BLUE}{配置值}{Fore.RED} 不是有效配置值，请使用 y / n / null")
 
     # 默认值
     if not 配置值:
+        # TODO 默认配置值不需要格式化和验证
         if 配置项 == "github.token":
             配置值 = "keyring"
+        elif 配置项 == "git.signature":
+            return None
         elif 配置项 == "i18n.lang":
             配置值 = "zh-cn"
         else:

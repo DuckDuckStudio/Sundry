@@ -19,7 +19,7 @@ from function.files.manifest import find_reviewers, 获取清单目录, 获取�
 from function.git.format import branchName
 from function.github.pr import submitPR
 from function.interactions import ask_for_reviewers
-from function.maintain.config import 读取配置
+from function.maintain.config import UNSET, 读取配置
 from tools import cat, sync
 
 
@@ -33,9 +33,6 @@ def main(args: list[str]) -> int:
     if not isinstance(pkgs仓库, tuple):
         return 1
     owner, _ = pkgs仓库
-    是否签名 = 读取配置("git.signature")
-    if not isinstance(是否签名, bool):
-        return 1
 
     # 尝试从参数中获取包标识符和版本
     跳过检查 = False
@@ -153,10 +150,16 @@ def main(args: list[str]) -> int:
     print(f"{Fore.BLUE}  已移除包 {包标识符} 版本 {包版本}")
 
     subprocess.run(["git", "add", 清单目录], check=True) # 暂存修改
-    if 是否签名:
-        subprocess.run(["git", "commit", "-S", "-m", f"Remove version: {包标识符} version {包版本} (Auto)"], check=True)
+
+    command = ["git", "commit", "-m", f"Remove version: {包标识符} version {包版本} (Auto)"]
+    signature = 读取配置("git.signature")
+    if isinstance(signature, bool):
+        command.append("-S" if signature else "--no-gpg-sign")
     else:
-        subprocess.run(["git", "commit", "-m", f"Remove version: {包标识符} version {包版本} (Auto)"], check=True)
+        if signature is not UNSET:
+            print(f"{MSHead.Error} Sundry 设置中的 Git 签名配置（git.signature）值无效，不添加 Git 签名控制参数。")
+    del signature
+    subprocess.run(command, check=True)
     print(f"{Fore.BLUE}  已提交修改")
 
     if e := runCommand(["git", "push"], retry=RETRY_INTERVAL):

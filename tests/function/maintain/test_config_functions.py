@@ -73,6 +73,7 @@ class Test验证配置:
             ("debug", True),
             ("i18n.lang", "zh-cn"),
             ("github.token", "keyring"),
+            ("git.signature", config.UNSET),
             ("git.retry_interval", 30),
             ("version", "1.4"),
             ("unknown.config.item", None),
@@ -260,6 +261,9 @@ class Test转换配置值:
             # null
             ("github.token", "null", None),
             ("github.token", "None", None),
+            ("git.signature", "null", None),
+            ("git.signature", "None", None),
+            ("git.signature", "", None),
         ],
     )
     def test_转换配置值_convert_valid_value(

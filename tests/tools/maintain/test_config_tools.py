@@ -177,10 +177,14 @@ class Test初始化配置文件:
         monkeypatch.setattr(config, "获取用户输入", _fake_获取用户输入)
 
         assert 初始化配置文件() == 0
+
         written = json.loads(config_path.read_text(encoding="utf-8"))
         assert written["paths"]["winget-pkgs"] == "/pkgs"
         assert written["repos"]["winget-pkgs"] == "owner/winget-pkgs"
-        assert written["github"]["token"] == "keyring"  # 默认值
+        # 默认值
+        assert written["git"]["signature"] is None
+        assert written["github"]["token"] == "keyring"
+
         assert asked == ["paths.winget-pkgs", "repos.winget-pkgs"]
         assert (
             config.配置信息.默认配置 == default_configuration_snapshot

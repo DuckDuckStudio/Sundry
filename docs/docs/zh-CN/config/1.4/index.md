@@ -11,13 +11,14 @@
 
 ## 与 1.3 版本的区别
 
+> [!TIP]
+> `sundry config update` 会保留原先的配置值，不会改为新的默认值。
+
 ### `github.token`
 #### 默认值变更
 将 `github.token` 配置项<i title="sundry config init">初始化</i>时的默认值从 `glm` 改为 `keyring`。
 
 这是因为 [GitHub Labels Manager](https://github.com/DuckDuckStudio/GitHub-Labels-Manager) 已弃用。
-
-使用 `sundry config update` 更新配置文件会保留你原来设置的 Token 读取源。
 
 如果你喜欢搭配 [Komac](https://github.com/russellbanks/Komac/) 使用 Sundry，将此配置设为 `komac` 可以直接读取你在 Komac 设置的 Token。
 
@@ -54,6 +55,11 @@ sundry config github.token null
 默认配置值为 `50`（在重试前等待 `50` 秒），你可以根据你自己的网络状况调整重试间隔。
 
 与此修改相关的议题：[DuckDuckStudio/Sundry#205](https://github.com/DuckDuckStudio/Sundry/issues/205)
+
+### `git.signature`
+`git.signature` 现在可以设为 `null`，表示不向 Git 添加参数控制是否对提交签名，让 Git 自身配置决定。
+
+同时它的默认值从 `false` 改为 `null`。
 
 ### `repos.winget-tools` 和 `paths.winget-tools`
 

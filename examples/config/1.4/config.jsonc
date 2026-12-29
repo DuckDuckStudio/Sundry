@@ -32,8 +32,8 @@
         // 0 表示立即重试
         "retry_interval": 50, // int
 
-        // 是否对提交签名
-        "signature": false // bool
+        // 是否对提交签名；null 表示不向 Git 添加参数控制是否对提交签名
+        "signature": null // bool | null
     },
 
     "github": {

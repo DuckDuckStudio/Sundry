@@ -56,8 +56,11 @@
                     "description": "重试命令的间隔"
                 },
                 "signature": {
-                    "type": "boolean",
-                    "description": "是否对提交签名"
+                    "type": [
+                        "boolean",
+                        "null"
+                    ],
+                    "description": "是否对提交签名；null 表示不向 Git 添加参数控制是否对提交签名"
                 }
             }
         },
