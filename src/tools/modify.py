@@ -19,7 +19,7 @@ from function.files.manifest import (
 from function.git.format import branchName
 from function.github.pr import submitPR
 from function.interactions import ask_for_reviewers
-from function.maintain.config import 读取配置
+from function.maintain.config import UNSET, 读取配置
 from tools import sync
 
 
@@ -169,9 +169,11 @@ def modify_package_version(
     if isinstance(signature, bool):
         command.append("-S" if signature else "--no-gpg-sign")
     else:
-        print(
-            f"{MSHead.Error} Sundry 设置中的 Git 签名配置（git.signature）值无效，不添加 Git 签名控制参数。"
-        )
+        if signature is not UNSET:
+            print(
+                f"{MSHead.Error} Sundry 设置中的 Git 签名配置（git.signature）值无效，不添加 Git 签名控制参数。"
+            )
+    del signature
 
     try:
         subprocess.run(command, cwd=winget_pkgs_dir, check=True)
