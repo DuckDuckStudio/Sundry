@@ -28,12 +28,10 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
 
-      - name: 设置 pnpm 和 Node.js
-        uses: pnpm/setup@731dfb6463bbd11c11fd0ee11fe00ed0e36d48a1 # v3.2.0
+      - name: 设置 Vite+
+        uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
         with:
-          runtime: "node@latest"
-          install: true
-          require-lockfile: true
+          node-version: latest
           working-directory: docs
 
       - name: 复制图标
@@ -51,7 +49,7 @@ jobs:
       - name: 使用 VitePress 构建页面
         run: |-
           cd docs
-          pnpm run docs:build
+          vpr docs:build
 
       - name: 配置页面
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0

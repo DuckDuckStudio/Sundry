@@ -1,7 +1,19 @@
 {
   "name": "sundry-docs",
-  "author": "鸭鸭「カモ」",
   "license": "CC-BY-SA-4.0",
+  "author": "鸭鸭「カモ」",
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@catppuccin/vitepress": "^0.1.4",
+    "vite-plus": "catalog:",
+    "vitepress": "2.0.0-alpha.21",
+    "vitepress-plugin-group-icons": "^1.8.2"
+  },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
@@ -9,16 +21,5 @@
       "onFail": "download"
     }
   },
-  "packageManager": "pnpm@12.31.0",
-  "type": "module",
-  "devDependencies": {
-    "@catppuccin/vitepress": "^0.1.4",
-    "vitepress": "2.0.0-alpha.21",
-    "vitepress-plugin-group-icons": "^1.8.2"
-  },
-  "scripts": {
-    "docs:dev": "vitepress dev docs",
-    "docs:build": "vitepress build docs",
-    "docs:preview": "vitepress preview docs"
-  }
+  "packageManager": "pnpm@12.31.0"
 }
