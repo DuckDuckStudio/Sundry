@@ -18,6 +18,7 @@ from pygments.lexers.data import JsonLexer  # pyright: ignore[reportMissingTypeS
 
 import tools.maintain.token
 from function.maintain.config import (
+    UNSET,
     获取配置schema,
     读取配置,
     读取配置项,
@@ -298,15 +299,21 @@ def 更新配置文件() -> int:
                 if isinstance(值, dict):
                     递归获取配置值(值, 新路径)
                 else:
-                    if not any(新路径.startswith(跳过键) for 跳过键 in {
+                    if not any(新路径.startswith(跳过键) for 跳过键 in (
                         "$schema", "version", # 不需要从旧配置同步，直接用默认值
-                    }):
+                    )):
                         配置值 = 读取配置项(新路径, 静默=True)
+
                         if (配置值 is None):
                             if (新路径 in 配置信息.必填项):
                                 配置字典[键] = 获取用户输入(新路径)
+
+                            # 不是必填项且旧配置中没有，则使用默认值
                         else:
-                            配置字典[键] = 配置值
+                            if 配置值 is UNSET:
+                                配置字典[键] = None
+                            else:
+                                配置字典[键] = 配置值
 
         递归获取配置值(新配置数据)
 
