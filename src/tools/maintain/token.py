@@ -12,7 +12,7 @@ from catfood.exceptions.operation import OperationFailed
 from catfood.functions.print import MSHead
 from colorama import Fore
 
-from function.maintain.config import DO_NOT_USE, 读取配置
+from function.maintain.config import UNSET, 读取配置
 
 
 def main(operation: str) -> Literal[0, 1]:
@@ -144,7 +144,7 @@ def read_token(silent: bool = False) -> str | None:
     try:
         source = 读取配置("github.token")
 
-        if source is DO_NOT_USE:
+        if source is UNSET:
             if not silent:
                 print(f"{MSHead.Information} 配置要求不使用 GitHub Token。")
             return None
