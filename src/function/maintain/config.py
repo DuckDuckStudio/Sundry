@@ -18,9 +18,9 @@ if sys.version_info < (3, 15):
     # 不知道你们是怎么了，一直报错。
     from typing_extensions import sentinel  # pylint: disable=redefined-builtin / W0622
 
-DO_NOT_USE = sentinel("DO_NOT_USE")
+UNSET = sentinel("UNSET")
 """
-`github.token` 为 `null`，要求不使用 GitHub Token。
+相关配置未设置，不要做进一步处理。
 """
 
 type 所有配置项 = Literal[
@@ -176,7 +176,7 @@ class 配置信息:
     """等同于 `from function.constant.paths import CONFIG_FILE_PATH`。"""
 
 
-def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int | DO_NOT_USE) -> str | None:
+def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int | UNSET) -> str | None:
     """
     验证指定的配置项和配置值的配对是否有效。
 
@@ -228,7 +228,7 @@ def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int |
     elif (配置项 == "i18n.lang") and (配置值 not in ["zh-cn", "en-us"]):
         return f"不支持的语言 {Fore.BLUE}{配置值}{Fore.RESET}"
 
-    elif (配置项 == "github.token") and (配置值 not in ("keyring", "glm", "komac", "env", DO_NOT_USE)):
+    elif (配置项 == "github.token") and (配置值 not in ("keyring", "glm", "komac", "env", UNSET)):
         return "未知的 Token 读取源"
 
     elif (配置项 == "git.retry_interval") and (not isinstance(配置值, int)):
@@ -258,7 +258,7 @@ def 验证配置(配置项: 所有配置项 | str, 配置值: str | bool | int |
         return None
 
 
-def 读取配置(配置项: 所有配置项 | str, 静默: bool = False) -> None | tuple[str, str] | str | bool | int | DO_NOT_USE:
+def 读取配置(配置项: 所有配置项 | str, 静默: bool = False) -> None | tuple[str, str] | str | bool | int | UNSET:
     """
     读取配置文件中指定的配置项，并返回经过转换和验证的配置值。
 
@@ -269,7 +269,7 @@ def 读取配置(配置项: 所有配置项 | str, 静默: bool = False) -> None
             对于配置项 `debug`，一律启用静默。
 
     Returns:
-        tuple[str, str] | str | bool | int | DO_NOT_USE: 经过转换和验证的配置值。
+        tuple[str, str] | str | bool | int | UNSET: 经过转换和验证的配置值。
         None: 读取失败。
     """
 
@@ -308,7 +308,7 @@ def 读取配置(配置项: 所有配置项 | str, 静默: bool = False) -> None
         return None
 
 
-def 读取配置项(配置项: 所有配置项 | str, 静默: bool = False) -> str | bool | int | DO_NOT_USE | None:
+def 读取配置项(配置项: 所有配置项 | str, 静默: bool = False) -> str | bool | int | UNSET | None:
     """
     读取配置文件中指定的配置项，并直接原样返回配置值。
 
@@ -317,7 +317,7 @@ def 读取配置项(配置项: 所有配置项 | str, 静默: bool = False) -> s
         静默: 是否不输出读取失败的原因。
 
     Returns:
-        str | bool | int | DO_NOT_USE: 读取到的配置值。
+        str | bool | int | UNSET: 读取到的配置值。
         None: 读取失败。
     """
 
@@ -332,7 +332,7 @@ def 读取配置项(配置项: 所有配置项 | str, 静默: bool = False) -> s
             最后键 = 键路径[-1]
             if 当前字典[最后键] is None:
                 if 配置项 == "github.token":
-                    return DO_NOT_USE
+                    return UNSET
                 else:
                     if not 静默:
                         print(f'{MSHead.Error} 读取配置文件失败:\n{Fore.RED}"{配置项}" 的值为空 (null){Fore.RESET}')

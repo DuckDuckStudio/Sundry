@@ -174,12 +174,12 @@ class TestReadToken:
     """
 
     @pytest.mark.parametrize("silent", (False, True))
-    def test_read_token_honors_do_not_use_config(self, silent: bool, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    def test_read_token_honors_UNSET_config(self, silent: bool, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
         """
         `read_token` 函数应遵循不使用 Token 的配置及静默选项。
         """
 
-        monkeypatch.setattr(token, "读取配置", lambda item: token.DO_NOT_USE)
+        monkeypatch.setattr(token, "读取配置", lambda item: token.UNSET)
         should_print = not silent
 
         assert token.read_token(silent=silent) is None
