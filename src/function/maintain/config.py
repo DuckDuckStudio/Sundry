@@ -445,7 +445,7 @@ def 转换配置值(配置项: 所有配置项 | str, 配置值: str) -> str | b
         if "/" not in 配置值:
             配置值 = 配置值 + "/" + 配置项.removeprefix("repos.")
         elif 配置值.startswith("https://github.com/"):
-            配置值 = 配置值.replace("https://github.com/", "").rstrip(".git")
+            配置值 = 配置值.replace("https://github.com/", "").removesuffix(".git")
         # 继续接下来的“验证配置”步骤
     elif (配置项 in ("github.token", "git.signature")) and (配置值.lower() in ("null", "none")):
         # 这些配置项允许为 null
