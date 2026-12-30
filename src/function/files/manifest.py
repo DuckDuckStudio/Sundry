@@ -459,7 +459,6 @@ def FormatManifest(Manifest: str, Comment: str = "# Created with Sundry-Locale")
     else:  # 如果有了
         Manifest = Manifest.rstrip("\n") + "\n"
         # 管他几个先全移除 -> 添加一个换行符
-        # .rstrip() 去除文本末尾的指定字符
 
     return Manifest
 
