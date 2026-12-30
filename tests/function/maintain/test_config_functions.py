@@ -375,6 +375,27 @@ class Test读取配置项:
         del _result
         assert not capsys.readouterr().out
 
+    def test_读取配置项_returns_UNSET_for_null_nullable_items(
+        self,
+        monkeypatch: pytest.MonkeyPatch,
+        tmp_path: Path,
+        capsys: pytest.CaptureFixture[str],
+    ) -> None:
+        """
+        读取配置项函数应把可为 null 的配置项的 null 值转换为 `UNSET`。
+        """
+
+        config_path = tmp_path / "config.json"
+        config_path.write_text(
+            json.dumps({"github": {"token": None}, "git": {"signature": None}}),
+            encoding="utf-8",
+        )
+        monkeypatch.setattr(config.配置信息, "所在位置", str(config_path))
+
+        assert 读取配置项("github.token") is config.UNSET
+        assert 读取配置项("git.signature") is config.UNSET
+        assert not capsys.readouterr().out
+
     def test_读取配置项_handles_missing_file(
         self,
         monkeypatch: pytest.MonkeyPatch,

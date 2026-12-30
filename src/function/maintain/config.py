@@ -157,6 +157,11 @@ class 配置信息:
         "cache.validate.schema"
     )
 
+    nullable_items = (
+        "github.token",
+        "git.signature"
+    )
+
     必填项 = (
         "paths.winget-pkgs",
         "repos.winget-pkgs"
@@ -333,7 +338,7 @@ def 读取配置项(配置项: 所有配置项 | str, 静默: bool = False) -> s
                 当前字典 = 当前字典[键]
             最后键 = 键路径[-1]
             if 当前字典[最后键] is None:
-                if 配置项 == "github.token":
+                if 配置项 in 配置信息.nullable_items:
                     return UNSET
                 else:
                     if not 静默:
